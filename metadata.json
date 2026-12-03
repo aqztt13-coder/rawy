@@ -1,0 +1,6 @@
+{
+  "name": "راوي — استوديو القصص الصوتية",
+  "description": "استوديو متكامل لتحويل القصص والحكايات إلى ملفات صوتية احترافية قابلة للتشغيل والتحميل بجودة عالية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
