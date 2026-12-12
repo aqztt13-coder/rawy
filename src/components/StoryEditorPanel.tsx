@@ -151,6 +151,12 @@ export function StoryEditorPanel({
         </div>
       </div>
 
+      <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+        <button type="button" onClick={() => onChangeStory({ content: story.content.replace(/[ \\t]+/g, ' ').replace(/\\n{3,}/g, '\\n\\n').trim() })} className="compact-tool">تنظيف النص</button>
+        <button type="button" onClick={() => onChangeStory({ content: story.content + (story.content.trim() ? ' … ' : '…') })} className="compact-tool">وقفة صمت</button>
+        {story.mode === 'dialogue' && <span className="text-[10px] text-slate-400">استخدم تنسيق الحوار من الأعلى</span>}
+      </div>
+
       {/* Collapsible AI Story Drafting Drawer */}
       {aiPanelOpen && (
         <form
