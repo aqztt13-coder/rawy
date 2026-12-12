@@ -1,6 +1,5 @@
-import type { StoryItem, VoiceId } from '../types/story';
+import type { StoryItem } from '../types/story';
 
-import { VOICE_PROFILES } from './voiceCatalog';
 export { VOICE_PROFILES } from './voiceCatalog';
 
 export interface StylePreset {
@@ -9,54 +8,6 @@ export interface StylePreset {
   labelEn: string;
   prompt: string;
 }
-
-export const VOICE_PROFILES: VoiceProfile[] = [
-  {
-    id: 'Charon',
-    labelAr: 'شارون',
-    labelEn: 'Charon',
-    characterAr: 'صوت عميق ووقور يناسب الحكايات التراثية والملحمية',
-    characterEn: 'Deep, resonant voice ideal for heritage tales and epics',
-    pitchLabelAr: 'طبقة عميقة',
-    pitchLabelEn: 'Deep',
-  },
-  {
-    id: 'Kore',
-    labelAr: 'كوري',
-    labelEn: 'Kore',
-    characterAr: 'نبرة دافئة ومتزنة لقراءة القصص الأدبية والهادئة',
-    characterEn: 'Warm, balanced tone for literary and serene storytelling',
-    pitchLabelAr: 'طبقة متزنة',
-    pitchLabelEn: 'Warm',
-  },
-  {
-    id: 'Zephyr',
-    labelAr: 'زفير',
-    labelEn: 'Zephyr',
-    characterAr: 'أداء شاعري ناعم يلائم قصص ما قبل النوم والتأملات',
-    characterEn: 'Soft, poetic delivery suited for bedtime and calm tales',
-    pitchLabelAr: 'طبقة ناعمة',
-    pitchLabelEn: 'Soft',
-  },
-  {
-    id: 'Puck',
-    labelAr: 'باك',
-    labelEn: 'Puck',
-    characterAr: 'حيوية وإشراق لقصص الأطفال والحوارات الخفيفة',
-    characterEn: 'Bright, lively energy for children stories and dialogue',
-    pitchLabelAr: 'طبقة حيوية',
-    pitchLabelEn: 'Bright',
-  },
-  {
-    id: 'Fenrir',
-    labelAr: 'فنرير',
-    labelEn: 'Fenrir',
-    characterAr: 'قوة وحزم لمشاهد المغامرة والتشويق الدرامي',
-    characterEn: 'Firm, expressive delivery for adventure and suspense',
-    pitchLabelAr: 'طبقة درامية',
-    pitchLabelEn: 'Bold',
-  },
-];
 
 export const STYLE_PRESETS: StylePreset[] = [
   { id: 'hakawati', labelAr: 'حكواتي تراثي', labelEn: 'Classic Storyteller', prompt: 'Classic Arabic storyteller narration, warm theatrical presence, measured pacing, expressive pauses, clear articulation.' },
