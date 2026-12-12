@@ -52,10 +52,10 @@ export function StoryLibraryPanel({
     <section
       id="library"
       aria-labelledby="library-heading"
-      className="bg-white border border-neutral-200 rounded-xl p-4 flex flex-col gap-4"
+      className="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-5"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 id="library-heading" className="text-base font-semibold text-[#111315]">
+        <h2 id="library-heading" className="text-lg font-semibold text-[#111315]">
           {t.libraryTitle}
         </h2>
         <span className="text-xs text-neutral-500 tabular-nums">
@@ -110,9 +110,9 @@ export function StoryLibraryPanel({
       </div>
 
       {/* Story List */}
-      <div className="flex flex-col divide-y divide-neutral-100">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
         {stories.length === 0 ? (
-          <div className="py-8 px-2 text-center flex flex-col items-center gap-2">
+          <div className="sm:col-span-2 xl:col-span-3 py-10 px-4 text-center flex flex-col items-center gap-2">
             <BookOpen className="w-6 h-6 text-neutral-300" aria-hidden="true" />
             <p className="text-sm font-medium text-[#111315]">
               {t.emptyUserLibraryTitle}
@@ -122,7 +122,7 @@ export function StoryLibraryPanel({
             </p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="py-8 text-center flex flex-col items-center gap-3">
+          <div className="sm:col-span-2 xl:col-span-3 py-10 text-center flex flex-col items-center gap-3">
             <p className="text-sm text-neutral-500">{t.emptyLibrary}</p>
             <button
               type="button"
@@ -146,8 +146,10 @@ export function StoryLibraryPanel({
             return (
               <div
                 key={story.id}
-                className={`py-3 first:pt-1 last:pb-1 flex items-start gap-3 rounded-lg transition-colors ${
-                  isSelected ? 'bg-[#1D4ED8]/[0.05] px-2 -mx-2' : 'px-1 -mx-1 hover:bg-neutral-50'
+                className={`min-w-0 p-3 flex items-start gap-3 rounded-xl border transition-all ${
+                  isSelected
+                    ? 'bg-[#1D4ED8]/[0.05] border-[#1D4ED8]/35 shadow-sm'
+                    : 'bg-white border-neutral-200 hover:border-neutral-300 hover:shadow-sm'
                 }`}
               >
                 <button
@@ -156,7 +158,7 @@ export function StoryLibraryPanel({
                   className="flex-1 min-w-0 flex items-start gap-3 text-start cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1D4ED8] rounded-md"
                 >
                   {/* Cover Thumbnail with styled SVG fallback */}
-                  <div className="w-12 h-16 rounded-md overflow-hidden bg-neutral-100 border border-neutral-200 shrink-0 flex items-center justify-center">
+                  <div className="w-14 h-16 rounded-lg overflow-hidden bg-neutral-100 border border-neutral-200 shrink-0 flex items-center justify-center">
                     {story.coverImage ? (
                       <img
                         src={story.coverImage}
@@ -207,7 +209,7 @@ export function StoryLibraryPanel({
                     type="button"
                     aria-label={`${t.deleteStoryPrefix} ${story.title || t.untitledStory}`}
                     onClick={() => onDeleteStory(story.id)}
-                    className="p-2 text-neutral-400 hover:text-red-600 rounded-md transition-colors shrink-0 cursor-pointer"
+                    className="p-2 text-neutral-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors shrink-0 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>
