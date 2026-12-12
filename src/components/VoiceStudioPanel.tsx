@@ -37,9 +37,9 @@ export function VoiceStudioPanel({
     <section
       id="voice"
       aria-labelledby="voice-heading"
-      className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 flex flex-col gap-3.5"
+      className="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-5"
     >
-      <h2 id="voice-heading" className="text-base font-semibold text-[#111315]">
+      <h2 id="voice-heading" className="text-lg font-semibold text-[#111315]">
         {t.voicePanelTitle}
       </h2>
 
@@ -133,7 +133,7 @@ export function VoiceStudioPanel({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onChangeStory({ voiceName: voice.id as VoiceId })}
-                className={`w-full text-start px-3 py-2 rounded-lg border transition-colors cursor-pointer ${
+                className={`w-full text-start px-3.5 py-3 rounded-xl border transition-all cursor-pointer ${
                   selected
                     ? 'bg-[#1D4ED8]/[0.06] border-[#1D4ED8]/40 text-[#111315]'
                     : 'bg-white border-neutral-200 hover:bg-neutral-50 text-[#111315]'
