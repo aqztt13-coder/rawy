@@ -65,3 +65,14 @@
  .studio-workspace>section,.studio-workspace>aside { min-height:440px; }
  .studio-shell footer { position:sticky;bottom:0;z-index:20; }
 }
+
+.studio-card { background:var(--studio-paper);border-color:var(--studio-border);color:var(--studio-ink); }
+.compact-tool { border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;padding:5px 10px;font-size:10px;font-weight:650;color:#596579; }
+.compact-tool:hover { border-color:#a5b4fc;background:#eef2ff;color:#4338ca; }
+.player-bar { background:var(--studio-paper);border-color:var(--studio-border); }
+.studio-dark .studio-card { background:#172033;border-color:#2b3850;color:#edf2ff; }
+.studio-dark .studio-card h2,.studio-dark .studio-card h3,.studio-dark .studio-card label { color:#e2e8f0; }
+.studio-dark .studio-card input,.studio-dark .studio-card textarea,.studio-dark .studio-card select { background:#101a2c;border-color:#34435d;color:#edf2ff; }
+.studio-dark .studio-card button:not(.primary-button) { }
+.studio-dark .player-bar { background:#172033;border-color:#2b3850;color:#edf2ff; }
+.studio-dark .player-bar h2 { color:#e2e8f0; }
