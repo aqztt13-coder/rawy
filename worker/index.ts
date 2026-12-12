@@ -7,6 +7,7 @@ import {
   splitStoryIntoSegments,
 } from '../src/utils/storyAudio';
 import { formatGeminiApiError, isTransientApiError, withRetry } from '../src/utils/apiRetry';
+import { VOICE_IDS } from '../src/data/voiceCatalog';
 
 interface Env {
   GEMINI_API_KEY?: string;
@@ -14,7 +15,7 @@ interface Env {
 
 type JsonObject = Record<string, unknown>;
 
-const ALLOWED_VOICES = new Set(['Kore', 'Charon', 'Puck', 'Fenrir', 'Zephyr']);
+const ALLOWED_VOICES = new Set<string>(VOICE_IDS);
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
 
 function json(data: unknown, status = 200): Response {
