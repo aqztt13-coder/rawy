@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AudioWaveform, Feather, LibraryBig, Moon, Plus, Sun } from 'lucide-react';
 import { AudioPlayerBar } from './components/AudioPlayerBar';
 import { StoryEditorPanel } from './components/StoryEditorPanel';
 import { StoryLibraryPanel } from './components/StoryLibraryPanel';
@@ -47,6 +48,8 @@ function base64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
 
 export default function App() {
   const [locale, setLocale] = useState<UiLocale>('ar');
+  const [isDark, setIsDark] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
   const [stories, setStories] = useState<StoryItem[]>(loadUserStories);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(() => {
     const initial = loadUserStories();
@@ -339,169 +342,23 @@ export default function App() {
   const activePeaks = peaksByStoryId[activeStory.id] ?? new Array(48).fill(0.35);
 
   return (
-    <div id="studio" className="min-h-screen flex flex-col bg-[#F3F0E9] text-[#192A3A]">
-      {/* Strict 3-Zone Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#30465B] bg-[#17293B]/95 shadow-lg backdrop-blur">
-        <div className="mx-auto flex min-h-[76px] w-full max-w-[1680px] items-center justify-between gap-6 px-4 sm:px-7 lg:px-10">
-          <a
-            href="#studio"
-            className="shrink-0 whitespace-nowrap text-2xl font-bold tracking-tight text-white"
-            style={{ fontFamily: 'var(--font-serif)' }}
-          >
-            {t.brand}
-          </a>
-
-          <nav
-            aria-label="Primary"
-            className="hidden items-center gap-7 text-sm font-semibold text-white/75 md:flex"
-          >
-            <a
-              href="#library"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-white"
-            >
-              {t.navLibrary}
-            </a>
-            <a
-              href="#editor"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-white"
-            >
-              {t.navEditor}
-            </a>
-            <a
-              href="#voice"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-white"
-            >
-              {t.navVoice}
-            </a>
-            <a
-              href="#player"
-              className="shrink-0 whitespace-nowrap transition-colors hover:text-white"
-            >
-              {t.navPlayer}
-            </a>
-          </nav>
-
-          <button
-            type="button"
-            onClick={handleCreateNewStory}
-            className="shrink-0 cursor-pointer whitespace-nowrap rounded-xl bg-[#C18B55] px-5 py-2.5 text-sm font-bold text-[#17293B] shadow-sm transition-colors hover:bg-[#D1A16E]"
-          >
-            {t.newStory}
-          </button>
-        </div>
+    <div id="studio" dir={locale === 'ar' ? 'rtl' : 'ltr'} className={'studio-shell flex h-screen max-h-screen flex-col overflow-hidden p-3 gap-3 ' + (isDark ? 'studio-dark' : '')}>
+      <header className="studio-topbar flex h-14 min-h-14 shrink-0 items-center justify-between gap-3 rounded-2xl border px-4 shadow-sm">
+        <a href="#studio" className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight"><span className="brand-mark"><AudioWaveform size={19}/><Feather size={13}/></span><span>{t.brand}</span></a>
+        <nav aria-label={locale === 'ar' ? 'التنقل' : 'Navigation'} className="hidden items-center gap-1 md:flex">
+          <button onClick={() => setLibraryOpen(true)} className="nav-item"><LibraryBig size={15}/>{t.navLibrary}</button><a href="#editor" className="nav-item">{t.navEditor}</a><a href="#voice" className="nav-item">{t.navVoice}</a><a href="#player" className="nav-item">{t.navPlayer}</a>
+        </nav>
+        <div className="flex shrink-0 items-center gap-1.5"><div className="locale-switch" role="group" aria-label="Language"><button type="button" onClick={() => setLocale('ar')} aria-pressed={locale === 'ar'} className={locale === 'ar' ? 'active' : ''}>العربية</button><button type="button" onClick={() => setLocale('en')} aria-pressed={locale === 'en'} className={locale === 'en' ? 'active' : ''}>EN</button></div>
+          <button type="button" className="icon-button" onClick={() => setIsDark(v => !v)} aria-label={isDark ? 'الوضع النهاري' : 'الوضع الليلي'}>{isDark ? <Sun size={16}/> : <Moon size={16}/>}</button>
+          <button type="button" onClick={handleCreateNewStory} className="primary-button flex items-center gap-1.5"><Plus size={16}/><span className="hidden sm:inline">{t.newStory}</span></button></div>
       </header>
-
-      {/* Main Studio Workspace */}
-      <main className="mx-auto flex w-full max-w-[1680px] flex-1 flex-col gap-7 px-4 py-7 sm:px-7 sm:py-9 lg:px-10">
-        {/* Workspace Title & Language Switcher Toolbar */}
-        <div className="flex flex-col justify-between gap-5 rounded-3xl border border-[#30465B] bg-gradient-to-l from-[#20384E] to-[#17293B] p-6 shadow-[0_14px_35px_rgba(23,41,59,0.15)] sm:flex-row sm:items-center sm:p-8">
-          <div className="max-w-3xl">
-            <h1
-              className="text-2xl font-bold leading-tight text-white sm:text-3xl"
-              style={{ fontFamily: 'var(--font-serif)', textWrap: 'balance' }}
-            >
-              {t.heroTitle}
-            </h1>
-            <p className="mt-2 text-sm leading-7 text-[#D5DEE5] sm:text-base">
-              {t.heroSubtitle}
-            </p>
-          </div>
-
-          {/* Language Toggle in Workspace Toolbar */}
-          <div
-            role="group"
-            aria-label="Language"
-            className="inline-flex shrink-0 self-start items-center rounded-xl border border-white/20 bg-white/10 p-1 sm:self-auto"
-          >
-            <button
-              type="button"
-              aria-pressed={locale === 'ar'}
-              onClick={() => setLocale('ar')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                locale === 'ar'
-                  ? 'bg-[#F4E8D8] text-[#17293B] shadow-sm'
-                  : 'text-white/80 hover:text-white'
-              }`}
-            >
-              العربية
-            </button>
-            <button
-              type="button"
-              aria-pressed={locale === 'en'}
-              onClick={() => setLocale('en')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                locale === 'en'
-                  ? 'bg-[#111315] text-white'
-                  : 'text-white/80 hover:text-white'
-              }`}
-            >
-              English
-            </button>
-          </div>
-        </div>
-
-        {/* Organized studio workspace */}
-        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12 xl:gap-7">
-          {/* Main manuscript area */}
-          <section className="order-1 min-w-0 xl:col-span-7">
-            <StoryEditorPanel
-              story={activeStory}
-              locale={locale}
-              isSavedInLibrary={isSavedInLibrary}
-              isDraftingAi={isDraftingAi}
-              isFormattingDialogue={isFormattingDialogue}
-              validationError={validationError}
-              onChangeStory={updateActiveStory}
-              onSaveToLibrary={handleSaveToLibrary}
-              onGenerateDraft={handleGenerateDraft}
-              onFormatDialogue={handleFormatDialogue}
-            />
-          </section>
-
-          {/* Voice controls beside the manuscript */}
-          <aside className="order-2 min-w-0 xl:col-span-5">
-            <VoiceStudioPanel
-              story={activeStory}
-              locale={locale}
-              isGeneratingAudio={isGeneratingAudio}
-              apiError={apiError}
-              onChangeStory={updateActiveStory}
-              onGenerateAudio={handleGenerateAudio}
-            />
-          </aside>
-
-          {/* Full-width audio player */}
-          <div className="order-3 min-w-0 xl:col-span-12">
-            <AudioPlayerBar
-              storyTitle={activeStory.title}
-              audioAsset={activeAudio}
-              waveformPeaks={activePeaks}
-              locale={locale}
-            />
-          </div>
-
-          {/* Full-width story library */}
-          <div className="order-4 min-w-0 xl:col-span-12">
-            <StoryLibraryPanel
-              stories={stories}
-              activeStoryId={isSavedInLibrary ? activeStory.id : null}
-              audioByStoryId={audioByStoryId}
-              locale={locale}
-              searchQuery={searchQuery}
-              categoryFilter={categoryFilter}
-              onSearchChange={setSearchQuery}
-              onCategoryChange={setCategoryFilter}
-              onSelectStory={(id) => {
-                setActiveStoryId(id);
-                setValidationError(null);
-                setApiError(null);
-              }}
-              onDeleteStory={handleDeleteStory}
-            />
-          </div>
-        </div>
-
+      <main className="studio-workspace grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-[minmax(0,1.86fr)_minmax(330px,1fr)]">
+        <section className="min-h-0 min-w-0" id="editor"><StoryEditorPanel story={activeStory} locale={locale} isSavedInLibrary={isSavedInLibrary} isDraftingAi={isDraftingAi} isFormattingDialogue={isFormattingDialogue} validationError={validationError} onChangeStory={updateActiveStory} onSaveToLibrary={handleSaveToLibrary} onGenerateDraft={handleGenerateDraft} onFormatDialogue={handleFormatDialogue}/></section>
+        <aside className="min-h-0 min-w-0" id="voice"><VoiceStudioPanel story={activeStory} locale={locale} isGeneratingAudio={isGeneratingAudio} apiError={apiError} onChangeStory={updateActiveStory} onGenerateAudio={handleGenerateAudio}/></aside>
       </main>
+      <footer id="player" className="min-h-0 shrink-0"><AudioPlayerBar storyTitle={activeStory.title} audioAsset={activeAudio} waveformPeaks={activePeaks} locale={locale}/></footer>
+      {libraryOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLibraryOpen(false); }}>
+        <section role="dialog" aria-modal="true" aria-labelledby="library-dialog-title" className="library-dialog flex max-h-[85vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border p-4 shadow-2xl"><div className="mb-3 flex items-center justify-between"><h2 id="library-dialog-title" className="text-lg font-bold">{t.libraryTitle}</h2><button type="button" className="icon-button" onClick={() => setLibraryOpen(false)} aria-label="إغلاق">×</button></div><div className="min-h-0 overflow-y-auto"><StoryLibraryPanel stories={stories} activeStoryId={isSavedInLibrary ? activeStory.id : null} audioByStoryId={audioByStoryId} locale={locale} searchQuery={searchQuery} categoryFilter={categoryFilter} onSearchChange={setSearchQuery} onCategoryChange={setCategoryFilter} onSelectStory={(id) => { setActiveStoryId(id); setValidationError(null); setApiError(null); setLibraryOpen(false); }} onDeleteStory={handleDeleteStory}/></div></section></div>}
     </div>
   );
 }
