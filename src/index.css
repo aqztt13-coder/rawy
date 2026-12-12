@@ -15,6 +15,8 @@
 
   body {
     min-width: 320px;
+    background: #F3F0E9;
+    color: #192A3A;
   }
 
   button, input, textarea, select {
