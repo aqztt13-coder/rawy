@@ -61,11 +61,11 @@ export function StoryEditorPanel({
     <section
       id="editor"
       aria-labelledby="editor-heading"
-      className="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-5"
+      className="flex flex-col gap-6 rounded-3xl border border-[#E5DDD1] bg-[#FFFEFC] p-6 shadow-[0_12px_36px_rgba(40,33,24,0.06)] sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h2 id="editor-heading" className="text-lg font-semibold text-[#111315]">
+          <h2 id="editor-heading" className="text-xl font-bold text-[#192A3A]">
             {t.editorBodyLabel}
           </h2>
           <label htmlFor="story-category-select" className="sr-only">
@@ -230,7 +230,7 @@ export function StoryEditorPanel({
           onChange={(e) => onChangeStory({ title: e.target.value })}
           placeholder={t.editorTitlePlaceholder}
           style={{ fontFamily: 'var(--font-serif)' }}
-          className="w-full text-2xl sm:text-[26px] font-bold text-[#111315] placeholder:text-neutral-300 bg-transparent border-b border-neutral-200 pb-2.5 focus:outline-none focus:border-[#1D4ED8] transition-colors"
+          className="w-full border-b border-[#E8E0D5] bg-transparent pb-4 text-3xl font-bold text-[#192A3A] placeholder:text-[#C6BFB4] transition-colors focus:border-[#B7834F] focus:outline-none sm:text-4xl"
         />
       </div>
 
@@ -245,7 +245,7 @@ export function StoryEditorPanel({
           onChange={(e) => onChangeStory({ content: e.target.value })}
           placeholder={t.editorBodyPlaceholder}
           rows={9}
-          className="w-full min-h-[280px] sm:min-h-[360px] p-4 text-base leading-8 text-[#111315] placeholder:text-neutral-400 bg-[#F7F8FA]/70 border border-neutral-200 rounded-xl resize-y focus:outline-none focus:bg-white focus:border-[#1D4ED8] transition-colors"
+          className="w-full min-h-[420px] resize-y rounded-2xl border border-[#E8E0D5] bg-[#FBF9F5] p-5 text-lg leading-[2.2] text-[#243346] placeholder:text-[#A9A196] transition-colors focus:border-[#B7834F] focus:bg-white focus:outline-none sm:min-h-[500px] sm:p-7"
         />
         <div className="flex items-center justify-between text-xs text-neutral-400 tabular-nums px-1">
           <span>
