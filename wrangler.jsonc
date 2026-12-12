@@ -3,6 +3,7 @@
   "name": "rawi-story-audio-studio",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat"],
   "keep_vars": true,
   "secrets": {
     "required": ["GEMINI_API_KEY"]
