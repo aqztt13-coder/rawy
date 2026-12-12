@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Check, Loader2, Mic, Search, Users } from 'lucide-react';
+import { Check, Loader2, Mic, Search, Users, WandSparkles } from 'lucide-react';
 import { UI_COPY } from '../data/copy';
 import { STYLE_PRESETS } from '../data/starterStories';
-import { VOICE_PROFILES, type VoiceGroup } from '../data/voiceCatalog';
+import { VOICE_PROFILES } from '../data/voiceCatalog';
 import type { NarrationMode, StoryItem, UiLocale, VoiceId } from '../types/story';
 
 interface VoiceStudioPanelProps {
@@ -14,186 +14,78 @@ interface VoiceStudioPanelProps {
   onGenerateAudio: () => void;
 }
 
-const GROUPS: Array<{ id: VoiceGroup | 'all'; ar: string; en: string }> = [
-  { id: 'all', ar: 'كل الأصوات', en: 'All voices' },
-  { id: 'deep', ar: 'عميقة وحازمة', en: 'Deep & firm' },
-  { id: 'soft', ar: 'ناعمة وهادئة', en: 'Soft & calm' },
-  { id: 'bright', ar: 'حيوية ومرحة', en: 'Bright & lively' },
-  { id: 'clear', ar: 'واضحة ومعلوماتية', en: 'Clear & informative' },
-  { id: 'neutral', ar: 'متزنة وعفوية', en: 'Balanced & casual' },
-];
+const QUICK_VOICES = ['Charon', 'Kore', 'Zephyr', 'Puck', 'Fenrir'];
 
-export function VoiceStudioPanel({
-  story,
-  locale,
-  isGeneratingAudio,
-  apiError,
-  onChangeStory,
-  onGenerateAudio,
-}: VoiceStudioPanelProps) {
+export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, onChangeStory, onGenerateAudio }: VoiceStudioPanelProps) {
   const t = UI_COPY[locale];
   const [voiceQuery, setVoiceQuery] = useState('');
-  const [voiceGroup, setVoiceGroup] = useState<VoiceGroup | 'all'>('all');
-
+  const [showAllVoices, setShowAllVoices] = useState(false);
   const filteredVoices = useMemo(() => {
     const query = voiceQuery.trim().toLowerCase();
-    return VOICE_PROFILES.filter((voice) => {
-      const matchesGroup = voiceGroup === 'all' || voice.group === voiceGroup;
-      const searchable = [voice.id, voice.labelAr, voice.labelEn, voice.characterAr, voice.characterEn]
-        .join(' ')
-        .toLowerCase();
-      return matchesGroup && (!query || searchable.includes(query));
-    });
-  }, [voiceQuery, voiceGroup]);
-
-  const selectedVoice = VOICE_PROFILES.find((voice) => voice.id === story.voiceName);
-  const handleModeChange = (mode: NarrationMode) => onChangeStory({ mode });
-
+    return VOICE_PROFILES.filter(v => !query || [v.id, v.labelAr, v.labelEn, v.characterAr, v.characterEn].join(' ').toLowerCase().includes(query));
+  }, [voiceQuery]);
+  const selectedVoice = VOICE_PROFILES.find(v => v.id === story.voiceName);
   const handleStylePreset = (presetId: string) => {
-    const preset = STYLE_PRESETS.find((item) => item.id === presetId);
+    const preset = STYLE_PRESETS.find(item => item.id === presetId);
     if (preset) onChangeStory({ stylePresetId: preset.id, customStyle: preset.prompt });
   };
+  const quickVoices = QUICK_VOICES.map(id => VOICE_PROFILES.find(v => v.id === id)).filter(Boolean);
 
   return (
-    <section
-      id="voice"
-      aria-labelledby="voice-heading"
-      className="flex flex-col gap-6 rounded-3xl border border-[#E5DDD1] bg-[#FFFEFC] p-5 shadow-[0_12px_36px_rgba(40,33,24,0.07)] sm:p-6"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="mb-1 text-[11px] font-bold tracking-[0.16em] text-[#A97945]">
-            {locale === 'ar' ? 'تشكيل الأداء الصوتي' : 'VOICE DIRECTION'}
-          </p>
-          <h2 id="voice-heading" className="text-xl font-bold text-[#192A3A]">{t.voicePanelTitle}</h2>
-          <p className="mt-1 text-sm leading-6 text-[#777064]">
-            {locale === 'ar' ? 'اختر هوية الراوي، ثم وجّه طريقة أدائه.' : 'Choose the narrator identity, then direct the performance.'}
-          </p>
-        </div>
-        <span className="shrink-0 rounded-full border border-[#E7D7C2] bg-[#F8F0E5] px-3 py-1.5 text-xs font-bold text-[#926333]">
-          30 {locale === 'ar' ? 'صوتاً' : 'voices'}
-        </span>
+    <section aria-labelledby="voice-heading" className="studio-card flex h-full min-h-0 flex-col gap-2 overflow-hidden rounded-2xl border p-3 shadow-sm">
+      <div className="flex shrink-0 items-center justify-between gap-2">
+        <div><h2 id="voice-heading" className="text-sm font-bold text-slate-800">{t.voicePanelTitle}</h2><p className="text-[10px] text-slate-500">{locale === 'ar' ? 'تحكم بهوية الراوي وطريقة الأداء' : 'Narrator identity and delivery direction'}</p></div>
+        <span className="rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700">30 {locale === 'ar' ? 'صوتاً' : 'voices'}</span>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-semibold text-[#485565]">{t.modeLabel}</span>
-        <div role="radiogroup" aria-label={t.modeLabel} className="grid grid-cols-2 gap-2 rounded-2xl bg-[#F2EFE9] p-1.5">
-          <button type="button" role="radio" aria-checked={story.mode === 'single'} onClick={() => handleModeChange('single')}
-            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition-all ${story.mode === 'single' ? 'bg-[#1B2D40] text-white shadow-md' : 'text-[#66717C] hover:bg-white'}`}>
-            <Mic className="h-4 w-4" />{t.modeSingle}
-          </button>
-          <button type="button" role="radio" aria-checked={story.mode === 'dialogue'} onClick={() => handleModeChange('dialogue')}
-            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold transition-all ${story.mode === 'dialogue' ? 'bg-[#1B2D40] text-white shadow-md' : 'text-[#66717C] hover:bg-white'}`}>
-            <Users className="h-4 w-4" />{t.modeDialogue}
-          </button>
+      <div className="shrink-0">
+        <span className="mb-1 block text-[11px] font-semibold text-slate-600">{t.modeLabel}</span>
+        <div role="radiogroup" aria-label={t.modeLabel} className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+          <button type="button" role="radio" aria-checked={story.mode === 'single'} onClick={() => onChangeStory({ mode: 'single' as NarrationMode })} className={'flex h-8 items-center justify-center gap-1 rounded-lg text-xs font-semibold ' + (story.mode === 'single' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600')}><Mic size={13}/>{t.modeSingle}</button>
+          <button type="button" role="radio" aria-checked={story.mode === 'dialogue'} onClick={() => onChangeStory({ mode: 'dialogue' as NarrationMode })} className={'flex h-8 items-center justify-center gap-1 rounded-lg text-xs font-semibold ' + (story.mode === 'dialogue' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600')}><Users size={13}/>{t.modeDialogue}</button>
         </div>
       </div>
 
-      {story.mode === 'dialogue' && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label htmlFor="speaker-1-name" className="mb-1.5 block text-sm font-semibold text-[#485565]">{t.speaker1NameLabel}</label>
-            <input id="speaker-1-name" type="text" value={story.speaker1Name}
-              onChange={(event) => onChangeStory({ speaker1Name: event.target.value })}
-              className="h-11 w-full rounded-xl border border-[#E5DDD1] bg-white px-3 text-sm text-[#192A3A] outline-none focus:border-[#B7834F] focus:ring-2 focus:ring-[#B7834F]/15" />
-          </div>
-          <div>
-            <label htmlFor="speaker-2-name" className="mb-1.5 block text-sm font-semibold text-[#485565]">{t.speaker2NameLabel}</label>
-            <input id="speaker-2-name" type="text" value={story.speaker2Name}
-              onChange={(event) => onChangeStory({ speaker2Name: event.target.value })}
-              className="h-11 w-full rounded-xl border border-[#E5DDD1] bg-white px-3 text-sm text-[#192A3A] outline-none focus:border-[#B7834F] focus:ring-2 focus:ring-[#B7834F]/15" />
-          </div>
-        </div>
-      )}
+      {story.mode === 'dialogue' && <div className="grid shrink-0 grid-cols-2 gap-2">
+        <label className="text-[10px] font-semibold text-slate-500">{t.speaker1NameLabel}<input value={story.speaker1Name} onChange={e => onChangeStory({speaker1Name:e.target.value})} className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800"/></label>
+        <label className="text-[10px] font-semibold text-slate-500">{t.speaker2NameLabel}<input value={story.speaker2Name} onChange={e => onChangeStory({speaker2Name:e.target.value})} className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800"/></label>
+      </div>}
 
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h3 className="text-base font-bold text-[#192A3A]">
-              {story.mode === 'dialogue' ? t.speaker1VoiceLabel : t.primaryVoiceLabel}
-            </h3>
-            <p className="text-xs text-[#81796E]">{locale === 'ar' ? '30 صوتاً أساسياً مدعوماً من Gemini TTS' : '30 Gemini TTS prebuilt voices'}</p>
-          </div>
-          {selectedVoice && <span className="rounded-lg bg-[#EAF1F2] px-2.5 py-1 text-xs font-bold text-[#38616A]">{locale === 'ar' ? selectedVoice.labelAr : selectedVoice.labelEn}</span>}
+      <div className="shrink-0">
+        <div className="mb-1 flex items-center justify-between"><h3 className="text-xs font-bold text-slate-700">{story.mode === 'dialogue' ? t.speaker1VoiceLabel : t.primaryVoiceLabel}</h3><span className="text-[10px] text-indigo-700">{selectedVoice ? (locale === 'ar' ? selectedVoice.labelAr : selectedVoice.labelEn) : story.voiceName}</span></div>
+        <div className="grid grid-cols-5 gap-1.5">
+          {quickVoices.map(voice => voice && <button key={voice.id} type="button" aria-pressed={story.voiceName === voice.id} onClick={() => onChangeStory({voiceName:voice.id as VoiceId})} className={'relative flex min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-2 text-center ' + (story.voiceName === voice.id ? 'border-indigo-500 bg-indigo-50 text-indigo-800 ring-1 ring-indigo-200' : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300')}>
+            <span className="text-[11px] font-bold">{locale === 'ar' ? voice.labelAr : voice.labelEn}</span><span className="mt-0.5 text-[9px] text-slate-500">{locale === 'ar' ? voice.pitchLabelAr : voice.pitchLabelEn}</span>
+            {story.voiceName === voice.id && <Check size={11} className="absolute end-1 top-1 text-indigo-600"/>}
+          </button>)}
         </div>
-
-        <div className="relative">
-          <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A877F]" />
-          <input type="search" value={voiceQuery} onChange={(event) => setVoiceQuery(event.target.value)}
-            placeholder={locale === 'ar' ? 'ابحث باسم الصوت أو صفته...' : 'Search voices or traits...'}
-            aria-label={locale === 'ar' ? 'البحث في الأصوات' : 'Search voices'}
-            className="h-11 w-full rounded-xl border border-[#E5DDD1] bg-white ps-10 pe-3 text-sm text-[#192A3A] outline-none placeholder:text-[#A09A90] focus:border-[#B7834F] focus:ring-2 focus:ring-[#B7834F]/15" />
+        <div className="mt-1.5 flex items-center gap-1.5">
+          <div className="relative min-w-0 flex-1"><Search size={13} className="absolute start-2 top-1/2 -translate-y-1/2 text-slate-400"/><input value={voiceQuery} onChange={e => {setVoiceQuery(e.target.value);setShowAllVoices(true);}} placeholder={locale === 'ar' ? 'ابحث ضمن 30 صوتاً...' : 'Search all 30 voices...'} className="h-8 w-full rounded-lg border border-slate-200 bg-white ps-7 pe-2 text-[11px] text-slate-700"/></div>
+          <button type="button" onClick={() => setShowAllVoices(v => !v)} className="h-8 shrink-0 rounded-lg border border-slate-200 px-2 text-[10px] font-semibold text-indigo-700">{showAllVoices ? (locale === 'ar' ? 'إخفاء' : 'Hide') : (locale === 'ar' ? 'كل الأصوات' : 'All voices')}</button>
         </div>
-
-        <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label={locale === 'ar' ? 'تصفية الأصوات' : 'Filter voices'}>
-          {GROUPS.map((group) => (
-            <button key={group.id} type="button" aria-pressed={voiceGroup === group.id} onClick={() => setVoiceGroup(group.id)}
-              className={`shrink-0 rounded-full border px-3 py-2 text-xs font-semibold transition-colors ${voiceGroup === group.id ? 'border-[#1B2D40] bg-[#1B2D40] text-white' : 'border-[#E8E1D7] bg-white text-[#65707C] hover:border-[#C9A77E]'}`}>
-              {locale === 'ar' ? group.ar : group.en}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid max-h-[390px] grid-cols-1 gap-2 overflow-y-auto overscroll-contain pe-1 sm:grid-cols-2" aria-live="polite">
-          {filteredVoices.map((voice) => {
-            const selected = story.voiceName === voice.id;
-            return (
-              <button key={voice.id} type="button" aria-pressed={selected}
-                onClick={() => onChangeStory({ voiceName: voice.id as VoiceId })}
-                className={`relative flex min-h-[88px] flex-col items-start justify-center rounded-2xl border p-3 text-start transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B7834F] ${selected ? 'border-[#B7834F] bg-[#FBF2E7] shadow-[0_3px_12px_rgba(153,103,48,0.10)]' : 'border-[#EAE4DB] bg-white hover:border-[#CDB18E] hover:bg-[#FCFAF6]'}`}>
-                <span className="flex w-full items-center justify-between gap-2">
-                  <span className={`text-sm font-bold ${selected ? 'text-[#865A2D]' : 'text-[#203246]'}`}>{locale === 'ar' ? voice.labelAr : voice.labelEn}</span>
-                  {selected ? <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#A97843] text-white"><Check className="h-3 w-3" /></span> : <span className="text-[10px] font-medium text-[#9A948A]">{voice.id}</span>}
-                </span>
-                <span className="mt-1 text-xs leading-5 text-[#777064]">{locale === 'ar' ? voice.characterAr : voice.characterEn}</span>
-              </button>
-            );
-          })}
-          {filteredVoices.length === 0 && <p className="col-span-full rounded-xl bg-[#F5F1EA] px-3 py-5 text-center text-sm text-[#81796E]">{locale === 'ar' ? 'لا توجد أصوات تطابق البحث.' : 'No matching voices found.'}</p>}
-        </div>
+        {showAllVoices && <select size={4} value={story.voiceName} onChange={e => onChangeStory({voiceName:e.target.value as VoiceId})} className="mt-1.5 max-h-24 w-full rounded-lg border border-slate-200 bg-white p-1 text-xs text-slate-700">
+          {filteredVoices.map(v => <option key={v.id} value={v.id}>{locale === 'ar' ? v.labelAr : v.labelEn} — {locale === 'ar' ? v.characterAr : v.characterEn}</option>)}
+        </select>}
       </div>
 
-      {story.mode === 'dialogue' && (
-        <div className="border-t border-[#EAE3D9] pt-4">
-          <label htmlFor="secondary-voice-select" className="mb-1.5 block text-sm font-semibold text-[#485565]">{t.speaker2VoiceLabel}</label>
-          <select id="secondary-voice-select" value={story.secondaryVoiceName}
-            onChange={(event) => onChangeStory({ secondaryVoiceName: event.target.value as VoiceId })}
-            className="h-11 w-full rounded-xl border border-[#E5DDD1] bg-white px-3 text-sm text-[#192A3A] outline-none focus:border-[#B7834F] focus:ring-2 focus:ring-[#B7834F]/15">
-            {VOICE_PROFILES.map((voice) => <option key={voice.id} value={voice.id}>{locale === 'ar' ? `${voice.labelAr} — ${voice.characterAr}` : `${voice.labelEn} — ${voice.characterEn}`}</option>)}
-          </select>
-        </div>
-      )}
+      {story.mode === 'dialogue' && <label className="shrink-0 text-[10px] font-semibold text-slate-500">{t.speaker2VoiceLabel}<select value={story.secondaryVoiceName} onChange={e => onChangeStory({secondaryVoiceName:e.target.value as VoiceId})} className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700">{VOICE_PROFILES.map(v => <option key={v.id} value={v.id}>{locale === 'ar' ? v.labelAr : v.labelEn}</option>)}</select></label>}
 
-      <div className="flex flex-col gap-3 border-t border-[#EAE3D9] pt-4">
-        <div>
-          <h3 className="text-base font-bold text-[#192A3A]">{t.stylePresetLabel}</h3>
-          <p className="text-xs text-[#81796E]">{locale === 'ar' ? 'التوجيه يغيّر طريقة الإلقاء والانفعال، لا هوية الصوت المختار.' : 'Direction shapes delivery and emotion, not the selected voice identity.'}</p>
+      <div className="min-h-0 flex-1">
+        <div className="mb-1 flex items-center gap-1"><WandSparkles size={13} className="text-indigo-600"/><h3 className="text-xs font-bold text-slate-700">{t.stylePresetLabel}</h3></div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {STYLE_PRESETS.slice(0,6).map(preset => <button key={preset.id} type="button" aria-pressed={story.stylePresetId === preset.id} onClick={() => handleStylePreset(preset.id)} className={'min-h-7 rounded-full border px-2 text-[10px] font-semibold ' + (story.stylePresetId === preset.id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300')}>{locale === 'ar' ? preset.labelAr : preset.labelEn}</button>)}
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          {STYLE_PRESETS.map((preset) => {
-            const active = story.stylePresetId === preset.id;
-            return <button key={preset.id} type="button" aria-pressed={active} onClick={() => handleStylePreset(preset.id)}
-              className={`min-h-11 rounded-xl border px-3 py-2 text-start text-xs font-semibold leading-5 transition-all ${active ? 'border-[#1B2D40] bg-[#1B2D40] text-white shadow-sm' : 'border-[#E8E1D7] bg-white text-[#586575] hover:border-[#C9A77E] hover:bg-[#FCFAF6]'}`}>
-              {locale === 'ar' ? preset.labelAr : preset.labelEn}
-            </button>;
-          })}
-        </div>
-        <label htmlFor="custom-style-input" className="block text-sm font-semibold text-[#485565]">{t.customStyleLabel}</label>
-        <textarea id="custom-style-input" rows={3} value={story.customStyle}
-          onChange={(event) => onChangeStory({ customStyle: event.target.value })}
-          placeholder={t.customStylePlaceholder}
-          className="w-full resize-y rounded-xl border border-[#E5DDD1] bg-white px-3 py-2.5 text-sm leading-6 text-[#192A3A] outline-none placeholder:text-[#A09A90] focus:border-[#B7834F] focus:ring-2 focus:ring-[#B7834F]/15" />
+        <label htmlFor="custom-style-input" className="mt-2 block text-[10px] font-semibold text-slate-500">{t.customStyleLabel}</label>
+        <input id="custom-style-input" dir="auto" value={story.customStyle} onChange={e => onChangeStory({customStyle:e.target.value})} placeholder={t.customStylePlaceholder} className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 outline-none focus:border-indigo-400"/>
+        <div className="mt-1 flex flex-wrap gap-1">{(locale === 'ar' ? ['حزين ومؤثر','كرتوني مرح','همس وتشويق','ملحمي'] : ['Emotional','Cartoon','Whisper','Epic']).map(tag => <button key={tag} type="button" onClick={() => onChangeStory({customStyle:tag})} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">{tag}</button>)}</div>
       </div>
 
-      {apiError && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-700">{apiError}</div>}
-
-      <div className="flex flex-col gap-2 border-t border-[#EAE3D9] pt-5">
-        <button type="button" disabled={isGeneratingAudio} onClick={onGenerateAudio}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4C70] px-4 text-sm font-bold text-white shadow-[0_5px_14px_rgba(29,76,112,0.20)] transition-colors hover:bg-[#163A56] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4C70]">
-          {isGeneratingAudio && <Loader2 className="h-4 w-4 animate-spin" />}
-          <span>{isGeneratingAudio ? t.generatingAudioBtn : t.generateAudioBtn}</span>
+      {apiError && <div role="alert" className="max-h-14 shrink-0 overflow-auto rounded-lg border border-red-200 bg-red-50 p-2 text-[10px] text-red-700">{apiError}</div>}
+      <div className="shrink-0 border-t border-slate-100 pt-2">
+        <button type="button" disabled={isGeneratingAudio} onClick={onGenerateAudio} className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">
+          {isGeneratingAudio && <Loader2 size={15} className="animate-spin"/>}<span>{isGeneratingAudio ? t.generatingAudioBtn : t.generateAudioBtn}</span>
         </button>
-        {isGeneratingAudio && <p className="text-center text-xs leading-6 text-[#81796E]">{t.generatingHint}</p>}
+        {isGeneratingAudio && <p className="mt-1 text-center text-[10px] text-slate-500">{t.generatingHint}</p>}
       </div>
     </section>
   );
