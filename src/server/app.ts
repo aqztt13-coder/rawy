@@ -8,8 +8,9 @@ import {
   splitStoryIntoSegments,
 } from '../utils/storyAudio.ts';
 import { formatGeminiApiError, isTransientApiError, withRetry } from '../utils/apiRetry.ts';
+import { VOICE_IDS } from '../data/voiceCatalog.ts';
 
-const ALLOWED_VOICES = new Set(['Kore', 'Charon', 'Puck', 'Fenrir', 'Zephyr']);
+const ALLOWED_VOICES = new Set<string>(VOICE_IDS);
 
 function ensureApiKey(res: express.Response, apiKey?: string): boolean {
   if (!apiKey || !apiKey.trim()) {
