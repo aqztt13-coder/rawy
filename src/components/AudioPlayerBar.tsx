@@ -86,7 +86,7 @@ export function AudioPlayerBar({
       <section
         id="player"
         aria-labelledby="player-heading"
-        className="bg-white border border-neutral-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+        className="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
       >
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-lg bg-[#F7F8FA] border border-neutral-200 flex items-center justify-center shrink-0 text-neutral-500">
@@ -111,7 +111,7 @@ export function AudioPlayerBar({
     <section
       id="player"
       aria-labelledby="player-heading"
-      className="bg-[#111315] text-white rounded-xl p-5 flex flex-col gap-4"
+      className="bg-[#111315] text-white rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col gap-5"
     >
       <audio
         ref={audioRef}

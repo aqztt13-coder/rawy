@@ -61,11 +61,11 @@ export function StoryEditorPanel({
     <section
       id="editor"
       aria-labelledby="editor-heading"
-      className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 flex flex-col gap-3.5"
+      className="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h2 id="editor-heading" className="sr-only">
+          <h2 id="editor-heading" className="text-lg font-semibold text-[#111315]">
             {t.editorBodyLabel}
           </h2>
           <label htmlFor="story-category-select" className="sr-only">
@@ -245,7 +245,7 @@ export function StoryEditorPanel({
           onChange={(e) => onChangeStory({ content: e.target.value })}
           placeholder={t.editorBodyPlaceholder}
           rows={9}
-          className="w-full min-h-[210px] sm:min-h-[250px] p-3.5 text-base leading-8 text-[#111315] placeholder:text-neutral-400 bg-[#F7F8FA]/60 border border-neutral-200 rounded-lg resize-y focus:outline-none focus:bg-white focus:border-[#1D4ED8] transition-colors"
+          className="w-full min-h-[280px] sm:min-h-[360px] p-4 text-base leading-8 text-[#111315] placeholder:text-neutral-400 bg-[#F7F8FA]/70 border border-neutral-200 rounded-xl resize-y focus:outline-none focus:bg-white focus:border-[#1D4ED8] transition-colors"
         />
         <div className="flex items-center justify-between text-xs text-neutral-400 tabular-nums px-1">
           <span>

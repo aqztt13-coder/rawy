@@ -341,8 +341,8 @@ export default function App() {
   return (
     <div id="studio" className="min-h-screen flex flex-col bg-[#F7F8FA] text-[#111315]">
       {/* Strict 3-Zone Top Bar */}
-      <header className="bg-white border-b border-neutral-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-neutral-200 shadow-sm">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 min-h-[72px] flex items-center justify-between gap-6">
           <a
             href="#studio"
             className="text-xl font-bold tracking-tight text-[#111315] whitespace-nowrap shrink-0"
@@ -392,7 +392,7 @@ export default function App() {
       </header>
 
       {/* Main Studio Workspace */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col gap-4">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
         {/* Workspace Title & Language Switcher Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-200/80 pb-3.5">
           <div className="max-w-2xl">
@@ -440,10 +440,48 @@ export default function App() {
           </div>
         </div>
 
-        {/* 3-Column Studio Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Library Rail */}
-          <div className="lg:col-span-3 order-3 lg:order-1">
+        {/* Organized studio workspace */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 xl:gap-6 items-start">
+          {/* Main manuscript area */}
+          <section className="lg:col-span-8 min-w-0 order-1">
+            <StoryEditorPanel
+              story={activeStory}
+              locale={locale}
+              isSavedInLibrary={isSavedInLibrary}
+              isDraftingAi={isDraftingAi}
+              isFormattingDialogue={isFormattingDialogue}
+              validationError={validationError}
+              onChangeStory={updateActiveStory}
+              onSaveToLibrary={handleSaveToLibrary}
+              onGenerateDraft={handleGenerateDraft}
+              onFormatDialogue={handleFormatDialogue}
+            />
+          </section>
+
+          {/* Voice controls beside the manuscript */}
+          <aside className="lg:col-span-4 min-w-0 order-2">
+            <VoiceStudioPanel
+              story={activeStory}
+              locale={locale}
+              isGeneratingAudio={isGeneratingAudio}
+              apiError={apiError}
+              onChangeStory={updateActiveStory}
+              onGenerateAudio={handleGenerateAudio}
+            />
+          </aside>
+
+          {/* Full-width audio player */}
+          <div className="lg:col-span-12 min-w-0 order-3">
+            <AudioPlayerBar
+              storyTitle={activeStory.title}
+              audioAsset={activeAudio}
+              waveformPeaks={activePeaks}
+              locale={locale}
+            />
+          </div>
+
+          {/* Full-width story library */}
+          <div className="lg:col-span-12 min-w-0 order-4">
             <StoryLibraryPanel
               stories={stories}
               activeStoryId={isSavedInLibrary ? activeStory.id : null}
@@ -461,42 +499,8 @@ export default function App() {
               onDeleteStory={handleDeleteStory}
             />
           </div>
-
-          {/* Center Manuscript Editor + Studio Audio Player */}
-          <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-5">
-            <StoryEditorPanel
-              story={activeStory}
-              locale={locale}
-              isSavedInLibrary={isSavedInLibrary}
-              isDraftingAi={isDraftingAi}
-              isFormattingDialogue={isFormattingDialogue}
-              validationError={validationError}
-              onChangeStory={updateActiveStory}
-              onSaveToLibrary={handleSaveToLibrary}
-              onGenerateDraft={handleGenerateDraft}
-              onFormatDialogue={handleFormatDialogue}
-            />
-
-            <AudioPlayerBar
-              storyTitle={activeStory.title}
-              audioAsset={activeAudio}
-              waveformPeaks={activePeaks}
-              locale={locale}
-            />
-          </div>
-
-          {/* Voice & Production Panel */}
-          <div className="lg:col-span-3 order-2 lg:order-3">
-            <VoiceStudioPanel
-              story={activeStory}
-              locale={locale}
-              isGeneratingAudio={isGeneratingAudio}
-              apiError={apiError}
-              onChangeStory={updateActiveStory}
-              onGenerateAudio={handleGenerateAudio}
-            />
-          </div>
         </div>
+
       </main>
     </div>
   );
