@@ -61,11 +61,11 @@ export function StoryEditorPanel({
     <section
       id="editor"
       aria-labelledby="editor-heading"
-      className="flex flex-col gap-6 rounded-3xl border border-[#E5DDD1] bg-[#FFFEFC] p-6 shadow-[0_12px_36px_rgba(40,33,24,0.06)] sm:p-8"
+      className="studio-card flex h-full min-h-0 flex-col gap-2 rounded-2xl border p-3 shadow-sm"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b pb-2">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h2 id="editor-heading" className="text-xl font-bold text-[#192A3A]">
+          <h2 id="editor-heading" className="text-sm font-bold text-[#192A3A]">
             {t.editorBodyLabel}
           </h2>
           <label htmlFor="story-category-select" className="sr-only">
@@ -230,12 +230,12 @@ export function StoryEditorPanel({
           onChange={(e) => onChangeStory({ title: e.target.value })}
           placeholder={t.editorTitlePlaceholder}
           style={{ fontFamily: 'var(--font-serif)' }}
-          className="w-full border-b border-[#E8E0D5] bg-transparent pb-4 text-3xl font-bold text-[#192A3A] placeholder:text-[#C6BFB4] transition-colors focus:border-[#B7834F] focus:outline-none sm:text-4xl"
+          className="w-full shrink-0 border-b border-[#E8E0D5] bg-transparent px-1 py-2 text-xl font-bold text-[#192A3A] placeholder:text-[#C6BFBF] transition-colors focus:border-indigo-500 focus:outline-none"
         />
       </div>
 
       {/* Story Body */}
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-h-0 flex-1 flex-col gap-1.5">
         <label htmlFor="story-body-textarea" className="sr-only">
           {t.editorBodyLabel}
         </label>
@@ -244,8 +244,8 @@ export function StoryEditorPanel({
           value={story.content}
           onChange={(e) => onChangeStory({ content: e.target.value })}
           placeholder={t.editorBodyPlaceholder}
-          rows={9}
-          className="w-full min-h-[420px] resize-y rounded-2xl border border-[#E8E0D5] bg-[#FBF9F5] p-5 text-lg leading-[2.2] text-[#243346] placeholder:text-[#A9A196] transition-colors focus:border-[#B7834F] focus:bg-white focus:outline-none sm:min-h-[500px] sm:p-7"
+          rows={8}
+          className="w-full min-h-0 flex-1 resize-none overflow-y-auto rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-base leading-[2] text-[#243346] placeholder:text-[#A9A196] transition-colors focus:border-indigo-400 focus:bg-white focus:outline-none"
         />
         <div className="flex items-center justify-between text-xs text-neutral-400 tabular-nums px-1">
           <span>
