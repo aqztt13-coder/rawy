@@ -1,6 +1,8 @@
+import type { VoiceId } from '../data/voiceCatalog';
+
 export type NarrationMode = 'single' | 'dialogue';
 
-export type VoiceId = 'Kore' | 'Charon' | 'Puck' | 'Fenrir' | 'Zephyr';
+export type { VoiceId } from '../data/voiceCatalog';
 
 export type StoryCategory = 'heritage' | 'children' | 'adventure' | 'dialogue';
 

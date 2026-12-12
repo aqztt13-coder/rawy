@@ -1,14 +1,6 @@
-import type { StoryItem, VoiceId } from '../types/story';
+import type { StoryItem } from '../types/story';
 
-export interface VoiceProfile {
-  id: VoiceId;
-  labelAr: string;
-  labelEn: string;
-  characterAr: string;
-  characterEn: string;
-  pitchLabelAr: string;
-  pitchLabelEn: string;
-}
+export { VOICE_PROFILES } from './voiceCatalog';
 
 export interface StylePreset {
   id: string;
@@ -17,79 +9,17 @@ export interface StylePreset {
   prompt: string;
 }
 
-export const VOICE_PROFILES: VoiceProfile[] = [
-  {
-    id: 'Charon',
-    labelAr: 'شارون',
-    labelEn: 'Charon',
-    characterAr: 'صوت عميق ووقور يناسب الحكايات التراثية والملحمية',
-    characterEn: 'Deep, resonant voice ideal for heritage tales and epics',
-    pitchLabelAr: 'طبقة عميقة',
-    pitchLabelEn: 'Deep',
-  },
-  {
-    id: 'Kore',
-    labelAr: 'كوري',
-    labelEn: 'Kore',
-    characterAr: 'نبرة دافئة ومتزنة لقراءة القصص الأدبية والهادئة',
-    characterEn: 'Warm, balanced tone for literary and serene storytelling',
-    pitchLabelAr: 'طبقة متزنة',
-    pitchLabelEn: 'Warm',
-  },
-  {
-    id: 'Zephyr',
-    labelAr: 'زفير',
-    labelEn: 'Zephyr',
-    characterAr: 'أداء شاعري ناعم يلائم قصص ما قبل النوم والتأملات',
-    characterEn: 'Soft, poetic delivery suited for bedtime and calm tales',
-    pitchLabelAr: 'طبقة ناعمة',
-    pitchLabelEn: 'Soft',
-  },
-  {
-    id: 'Puck',
-    labelAr: 'باك',
-    labelEn: 'Puck',
-    characterAr: 'حيوية وإشراق لقصص الأطفال والحوارات الخفيفة',
-    characterEn: 'Bright, lively energy for children stories and dialogue',
-    pitchLabelAr: 'طبقة حيوية',
-    pitchLabelEn: 'Bright',
-  },
-  {
-    id: 'Fenrir',
-    labelAr: 'فنرير',
-    labelEn: 'Fenrir',
-    characterAr: 'قوة وحزم لمشاهد المغامرة والتشويق الدرامي',
-    characterEn: 'Firm, expressive delivery for adventure and suspense',
-    pitchLabelAr: 'طبقة درامية',
-    pitchLabelEn: 'Bold',
-  },
-];
-
 export const STYLE_PRESETS: StylePreset[] = [
-  {
-    id: 'hakawati',
-    labelAr: 'حكواتي تراثي',
-    labelEn: 'Classic Storyteller',
-    prompt: 'Classic Arabic storyteller narration, unhurried, expressive pauses, warm theatrical presence',
-  },
-  {
-    id: 'bedtime',
-    labelAr: 'سرد هادئ للنوم',
-    labelEn: 'Calm Bedtime',
-    prompt: 'Gentle, soothing bedtime story voice, soft pacing, comforting and serene',
-  },
-  {
-    id: 'suspense',
-    labelAr: 'إثارة وتشويق',
-    labelEn: 'Dramatic Suspense',
-    prompt: 'Dramatic audiobook performance with cinematic tension, deliberate pauses, vivid emotion',
-  },
-  {
-    id: 'children',
-    labelAr: 'قصص الأطفال',
-    labelEn: 'Playful Kids',
-    prompt: 'Cheerful, warm, animated children storybook narrator with clear articulation',
-  },
+  { id: 'hakawati', labelAr: 'حكواتي تراثي', labelEn: 'Classic Storyteller', prompt: 'Classic Arabic storyteller narration, warm theatrical presence, measured pacing, expressive pauses, clear articulation.' },
+  { id: 'bedtime', labelAr: 'هادئ للنوم', labelEn: 'Calm Bedtime', prompt: 'Gentle soothing bedtime narration, soft intimate delivery, relaxed pacing, reassuring warmth, subtle pauses.' },
+  { id: 'suspense', labelAr: 'تشويق وغموض', labelEn: 'Suspense', prompt: 'Cinematic suspense narration, controlled tension, lower restrained delivery, deliberate pauses, build anticipation without shouting.' },
+  { id: 'children', labelAr: 'قصص الأطفال', labelEn: 'Children', prompt: 'Playful animated children story narration, friendly expressive character acting, lively rhythm, clear articulation, natural enthusiasm.' },
+  { id: 'sad', labelAr: 'حزين ومؤثر', labelEn: 'Sad & Emotional', prompt: 'Deeply emotional sorrowful storytelling, intimate restrained sadness, gentle slower pacing, fragile warmth, natural breaths and meaningful pauses. Avoid melodrama.' },
+  { id: 'cartoon', labelAr: 'كرتوني مرح', labelEn: 'Cartoon Character', prompt: 'Animated cartoon character performance, playful changes in energy, expressive reactions, lively rhythm, distinct character acting, clear words. Keep it natural and avoid exaggerated squeaking.' },
+  { id: 'elderly', labelAr: 'شخصية كبيرة وحكيمة', labelEn: 'Wise Elder', prompt: 'Mature elderly storyteller persona, calm grounded resonance, measured deliberate pacing, gentle gravelly texture, experienced and reassuring presence.' },
+  { id: 'epic', labelAr: 'ملحمي وسينمائي', labelEn: 'Epic & Cinematic', prompt: 'Epic cinematic narration, confident resonant delivery, broad emotional range, deliberate dramatic pauses, rising intensity at key moments.' },
+  { id: 'whisper', labelAr: 'همس قريب', labelEn: 'Intimate Whisper', prompt: 'Close intimate near-whisper delivery, soft controlled volume, careful articulation, slow pacing, subtle suspense and breath detail.' },
+  { id: 'news', labelAr: 'مذيع وثائقي', labelEn: 'Documentary', prompt: 'Professional documentary narrator, clear informative delivery, even pacing, composed authority, precise pronunciation and restrained expression.' },
 ];
 
 export const STARTER_STORIES: StoryItem[] = [
