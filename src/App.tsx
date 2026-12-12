@@ -353,8 +353,8 @@ export default function App() {
           <button type="button" onClick={handleCreateNewStory} className="primary-button flex items-center gap-1.5"><Plus size={16}/><span className="hidden sm:inline">{t.newStory}</span></button></div>
       </header>
       <main className="studio-workspace grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-[minmax(0,1.86fr)_minmax(330px,1fr)]">
-        <section className="min-h-0 min-w-0" id="editor"><StoryEditorPanel story={activeStory} locale={locale} isSavedInLibrary={isSavedInLibrary} isDraftingAi={isDraftingAi} isFormattingDialogue={isFormattingDialogue} validationError={validationError} onChangeStory={updateActiveStory} onSaveToLibrary={handleSaveToLibrary} onGenerateDraft={handleGenerateDraft} onFormatDialogue={handleFormatDialogue}/></section>
-        <aside className="min-h-0 min-w-0" id="voice"><VoiceStudioPanel story={activeStory} locale={locale} isGeneratingAudio={isGeneratingAudio} apiError={apiError} onChangeStory={updateActiveStory} onGenerateAudio={handleGenerateAudio}/></aside>
+        <section className="min-h-0 min-w-0"><StoryEditorPanel story={activeStory} locale={locale} isSavedInLibrary={isSavedInLibrary} isDraftingAi={isDraftingAi} isFormattingDialogue={isFormattingDialogue} validationError={validationError} onChangeStory={updateActiveStory} onSaveToLibrary={handleSaveToLibrary} onGenerateDraft={handleGenerateDraft} onFormatDialogue={handleFormatDialogue}/></section>
+        <aside className="min-h-0 min-w-0"><VoiceStudioPanel story={activeStory} locale={locale} isGeneratingAudio={isGeneratingAudio} apiError={apiError} onChangeStory={updateActiveStory} onGenerateAudio={handleGenerateAudio}/></aside>
       </main>
       <footer id="player" className="min-h-0 shrink-0"><AudioPlayerBar storyTitle={activeStory.title} audioAsset={activeAudio} waveformPeaks={activePeaks} locale={locale}/></footer>
       {libraryOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLibraryOpen(false); }}>
