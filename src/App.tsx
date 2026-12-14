@@ -6,6 +6,7 @@ import { StoryLibraryPanel } from './components/StoryLibraryPanel';
 import { VoiceStudioPanel } from './components/VoiceStudioPanel';
 import { UI_COPY } from './data/copy';
 import { STARTER_STORIES, VOICE_PROFILES } from './data/starterStories';
+import { CARTOON_VOICES } from './data/cartoonVoiceCatalog';
 import type {
   GeneratedAudioAsset,
   StoryCategory,
@@ -299,8 +300,10 @@ export default function App() {
       const secondaryProfile = VOICE_PROFILES.find(
         (v) => v.id === targetStory.secondaryVoiceName,
       );
-      const primaryLabel =
-        locale === 'ar'
+      const cartoonProfile = CARTOON_VOICES.find((v) => v.id === targetStory.cartoonVoiceId);
+      const primaryLabel = cartoonProfile
+        ? (locale === 'ar' ? cartoonProfile.nameAr : cartoonProfile.nameEn)
+        : locale === 'ar'
           ? primaryProfile?.labelAr ?? targetStory.voiceName
           : primaryProfile?.labelEn ?? targetStory.voiceName;
       const secondaryLabel =
