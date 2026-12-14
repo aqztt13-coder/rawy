@@ -8,6 +8,7 @@ import {
 } from '../src/utils/storyAudio';
 import { formatGeminiApiError, isTransientApiError, withRetry } from '../src/utils/apiRetry';
 import { VOICE_IDS } from '../src/data/voiceCatalog';
+import { buildCartoonVoiceDirection, getCartoonVoice } from '../src/data/cartoonVoiceCatalog';
 
 interface Env {
   GEMINI_API_KEY?: string;
@@ -227,11 +228,15 @@ async function synthesizeStory(body: JsonObject, ttsAi: GoogleGenAI): Promise<Re
   const language = body.language === 'en' ? 'en' : 'ar';
   const text = String(body.text ?? '').trim();
   const mode = body.mode === 'dialogue' ? 'dialogue' : 'single';
-  const voiceName = ALLOWED_VOICES.has(String(body.voiceName)) ? String(body.voiceName) : 'Kore';
+  const cartoonProfile = getCartoonVoice(body.cartoonVoiceId);
+  const requestedVoice = cartoonProfile?.voiceName ?? String(body.voiceName);
+  const voiceName = ALLOWED_VOICES.has(requestedVoice) ? requestedVoice : 'Kore';
   const secondaryVoiceName = ALLOWED_VOICES.has(String(body.secondaryVoiceName))
     ? String(body.secondaryVoiceName)
     : 'Puck';
-  const stylePrompt = String(body.stylePrompt ?? '').trim();
+  const customStyle = String(body.stylePrompt ?? '').trim();
+  const cartoonStyle = cartoonProfile ? buildCartoonVoiceDirection(cartoonProfile, body.cartoonEnergy) : '';
+  const stylePrompt = [cartoonStyle, customStyle].filter(Boolean).join(' ');
   const speaker1Name = String(body.speaker1Name ?? 'الراوي').trim() || 'الراوي';
   const speaker2Name = String(body.speaker2Name ?? 'الشخصية').trim() || 'الشخصية';
 
@@ -352,6 +357,43 @@ async function synthesizeStory(body: JsonObject, ttsAi: GoogleGenAI): Promise<Re
   });
 }
 
+async function previewCartoonVoice(body: JsonObject, ttsAi: GoogleGenAI): Promise<Response> {
+  const language = body.language === 'en' ? 'en' : 'ar';
+  const profile = getCartoonVoice(body.cartoonVoiceId);
+  if (!profile) {
+    return json({ error: language === 'ar' ? 'الصوت الكرتوني المحدد غير موجود.' : 'Unknown cartoon voice profile.' }, 400);
+  }
+  const sampleText = language === 'ar'
+    ? 'مرحباً يا أصدقاء! هيا ننطلق في مغامرة ممتعة، فاليوم مليء بالمفاجآت!'
+    : 'Hello, friends! Let us begin a wonderful adventure. Today is full of surprises!';
+  const response = await withRetry(
+    () => ttsAi.models.generateContent({
+      model: 'gemini-3.8-flash-lite-tts',
+      contents: [{
+        role: 'user',
+        parts: [{
+          text: sampleText,
+          speechMetadata: {
+            style: buildCartoonVoiceDirection(profile, body.cartoonEnergy),
+          },
+        }],
+      }],
+      config: {
+        responseModalities: ['AUDIO'],
+        speechConfig: {
+          voiceConfig: {
+            prebuiltVoiceConfig: { voiceName: profile.voiceName },
+          },
+        },
+      },
+    }),
+    { maxRetries: 2, baseDelayMs: 900 },
+  );
+  const base64 = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+  if (!base64) throw new Error('TTS model did not return preview audio data.');
+  return json({ audioBase64: base64, mimeType: 'audio/wav', voiceName: profile.voiceName });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -394,6 +436,9 @@ export default {
       }
       if (url.pathname === '/api/stories/format-dialogue') {
         return await formatDialogue(body, clients.ai);
+      }
+      if (url.pathname === '/api/tts/cartoon-preview') {
+        return await previewCartoonVoice(body, clients.ttsAi);
       }
       if (url.pathname === '/api/tts/story') {
         return await synthesizeStory(body, clients.ttsAi);
