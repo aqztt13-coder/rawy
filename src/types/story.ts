@@ -20,6 +20,8 @@ export interface StoryItem {
   speaker2Name: string;
   stylePresetId: string;
   customStyle: string;
+  cartoonVoiceId?: string;
+  cartoonEnergy?: number;
   coverImage?: string;
   updatedAt: string;
 }
