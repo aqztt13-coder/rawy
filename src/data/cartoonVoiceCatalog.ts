@@ -39,7 +39,8 @@ export function getCartoonVoice(id: unknown): CartoonVoiceProfile | undefined {
 }
 
 export function buildCartoonVoiceDirection(profile: CartoonVoiceProfile, energy: unknown): string {
-  const level = Math.max(0, Math.min(100, Number(energy) || 65));
+  const numericEnergy = Number(energy);
+  const level = Number.isFinite(numericEnergy) ? Math.max(0, Math.min(100, numericEnergy)) : 65;
   const energyDirection = level < 34
     ? 'Keep the performance gentle and restrained, with subtle emotion.'
     : level < 68
