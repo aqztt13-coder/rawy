@@ -274,6 +274,8 @@ export default function App() {
           speaker1Name: targetStory.speaker1Name,
           speaker2Name: targetStory.speaker2Name,
           stylePrompt: targetStory.customStyle,
+          cartoonVoiceId: targetStory.cartoonVoiceId,
+          cartoonEnergy: targetStory.cartoonEnergy,
           language: locale,
         }),
       });
