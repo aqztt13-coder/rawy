@@ -104,7 +104,7 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
     <section aria-labelledby="voice-heading" className="studio-card flex h-full min-h-0 flex-col gap-2 overflow-hidden rounded-2xl border p-3 shadow-sm">
       <div className="flex shrink-0 items-center justify-between gap-2">
         <div><h2 id="voice-heading" className="text-sm font-bold text-slate-800">{t.voicePanelTitle}</h2><p className="text-[10px] text-slate-500">{locale === 'ar' ? 'تحكم بهوية الراوي وطريقة الأداء' : 'Narrator identity and delivery direction'}</p></div>
-        <span className="rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700">30 {locale === 'ar' ? 'صوتاً' : 'voices'}</span>
+        <span className="rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700">{locale === 'ar' ? '30 صوتاً + 20 كرتونياً' : '30 voices + 20 cartoon styles'}</span>
       </div>
 
       <div className="shrink-0">
@@ -123,7 +123,7 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
       <div className="shrink-0">
         <div className="mb-1 flex items-center justify-between"><h3 className="text-xs font-bold text-slate-700">{story.mode === 'dialogue' ? t.speaker1VoiceLabel : t.primaryVoiceLabel}</h3><span className="text-[10px] text-indigo-700">{selectedVoice ? (locale === 'ar' ? selectedVoice.labelAr : selectedVoice.labelEn) : story.voiceName}</span></div>
         <div className="grid grid-cols-5 gap-1.5">
-          {quickVoices.map(voice => voice && <button key={voice.id} type="button" aria-pressed={story.voiceName === voice.id} onClick={() => onChangeStory({voiceName:voice.id as VoiceId, cartoonVoiceId:undefined})} className={'relative flex min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-2 text-center ' + (story.voiceName === voice.id ? 'border-indigo-500 bg-indigo-50 text-indigo-800 ring-1 ring-indigo-200' : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300')}>
+          {quickVoices.map(voice => voice && <button key={voice.id} type="button" aria-pressed={story.voiceName === voice.id} onClick={() => onChangeStory({voiceName:voice.id as VoiceId, cartoonVoiceId:undefined, customStyle:selectedCartoonVoice ? '' : story.customStyle})} className={'relative flex min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-2 text-center ' + (story.voiceName === voice.id ? 'border-indigo-500 bg-indigo-50 text-indigo-800 ring-1 ring-indigo-200' : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300')}>
             <span className="text-[11px] font-bold">{locale === 'ar' ? voice.labelAr : voice.labelEn}</span><span className="mt-0.5 text-[9px] text-slate-500">{locale === 'ar' ? voice.pitchLabelAr : voice.pitchLabelEn}</span>
             {story.voiceName === voice.id && <Check size={11} className="absolute end-1 top-1 text-indigo-600"/>}
           </button>)}
@@ -132,7 +132,7 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
           <div className="relative min-w-0 flex-1"><Search size={13} className="absolute start-2 top-1/2 -translate-y-1/2 text-slate-400"/><input value={voiceQuery} onChange={e => {setVoiceQuery(e.target.value);setShowAllVoices(true);}} placeholder={locale === 'ar' ? 'ابحث ضمن 30 صوتاً...' : 'Search all 30 voices...'} className="h-8 w-full rounded-lg border border-slate-200 bg-white ps-7 pe-2 text-[11px] text-slate-700"/></div>
           <button type="button" onClick={() => setShowAllVoices(v => !v)} className="h-8 shrink-0 rounded-lg border border-slate-200 px-2 text-[10px] font-semibold text-indigo-700">{showAllVoices ? (locale === 'ar' ? 'إخفاء' : 'Hide') : (locale === 'ar' ? 'كل الأصوات' : 'All voices')}</button>
         </div>
-        {showAllVoices && <select size={4} value={story.voiceName} onChange={e => onChangeStory({voiceName:e.target.value as VoiceId, cartoonVoiceId:undefined})} className="mt-1.5 max-h-24 w-full rounded-lg border border-slate-200 bg-white p-1 text-xs text-slate-700">
+        {showAllVoices && <select size={4} value={story.voiceName} onChange={e => onChangeStory({voiceName:e.target.value as VoiceId, cartoonVoiceId:undefined, customStyle:selectedCartoonVoice ? '' : story.customStyle})} className="mt-1.5 max-h-24 w-full rounded-lg border border-slate-200 bg-white p-1 text-xs text-slate-700">
           {filteredVoices.map(v => <option key={v.id} value={v.id}>{locale === 'ar' ? v.labelAr : v.labelEn} — {locale === 'ar' ? v.characterAr : v.characterEn}</option>)}
         </select>}
       </div>
