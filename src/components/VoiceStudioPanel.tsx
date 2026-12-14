@@ -101,7 +101,7 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
   const quickVoices = QUICK_VOICES.map(id => VOICE_PROFILES.find(v => v.id === id)).filter(Boolean);
 
   return (
-    <section aria-labelledby="voice-heading" className="studio-card flex h-full min-h-0 flex-col gap-2 overflow-hidden rounded-2xl border p-3 shadow-sm">
+    <section aria-labelledby="voice-heading" className="studio-card flex h-auto min-h-[640px] flex-col gap-2 overflow-visible rounded-2xl border p-3 shadow-sm md:h-full md:min-h-0 md:overflow-hidden">
       <div className="flex shrink-0 items-center justify-between gap-2">
         <div><h2 id="voice-heading" className="text-sm font-bold text-slate-800">{t.voicePanelTitle}</h2><p className="text-[10px] text-slate-500">{locale === 'ar' ? 'تحكم بهوية الراوي وطريقة الأداء' : 'Narrator identity and delivery direction'}</p></div>
         <span className="rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700">{locale === 'ar' ? '30 صوتاً + 20 كرتونياً' : '30 voices + 20 cartoon styles'}</span>
@@ -139,12 +139,12 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
 
       {story.mode === 'dialogue' && <label className="shrink-0 text-[10px] font-semibold text-slate-500">{t.speaker2VoiceLabel}<select value={story.secondaryVoiceName} onChange={e => onChangeStory({secondaryVoiceName:e.target.value as VoiceId})} className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700">{VOICE_PROFILES.map(v => <option key={v.id} value={v.id}>{locale === 'ar' ? v.labelAr : v.labelEn}</option>)}</select></label>}
 
-      <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-violet-100 bg-violet-50/50 p-2">
+      <div className="flex min-h-[210px] flex-[1.2] flex-col overflow-hidden rounded-xl border border-violet-100 bg-violet-50/50 p-2 md:min-h-[185px]">
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5"><Sparkles size={13} className="text-violet-600"/><h3 className="text-xs font-bold text-slate-800">{locale === 'ar' ? 'الأصوات الكرتونية' : 'Cartoon voices'}</h3><span className="rounded-full bg-violet-100 px-1.5 py-0.5 text-[9px] font-bold text-violet-700">20</span></div>
           <span className="text-[9px] text-slate-500">{locale === 'ar' ? 'شخصيات أصلية' : 'Original styles'}</span>
         </div>
-        <div className="grid max-h-[150px] grid-cols-2 gap-1.5 overflow-y-auto pe-1">
+        <div className="grid h-[155px] shrink-0 grid-cols-2 content-start gap-1.5 overflow-y-auto overscroll-contain pe-1 md:h-[145px]">
           {CARTOON_VOICES.map(profile => <div key={profile.id} className={'flex min-w-0 items-center gap-1 rounded-lg border p-1.5 ' + (story.cartoonVoiceId === profile.id ? 'border-violet-500 bg-white ring-1 ring-violet-200' : 'border-violet-100 bg-white/80')}>
             <button type="button" onClick={() => handleSelectCartoonVoice(profile)} aria-pressed={story.cartoonVoiceId === profile.id} className="flex min-w-0 flex-1 items-center gap-1.5 text-start">
               <span className="text-lg leading-none">{profile.emoji}</span><span className="min-w-0"><span className="block truncate text-[10px] font-bold text-slate-800">{locale === 'ar' ? profile.nameAr : profile.nameEn}</span><span className="block truncate text-[9px] text-slate-500">{locale === 'ar' ? profile.descriptionAr : profile.descriptionEn}</span></span>
@@ -162,7 +162,7 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
         <p className="mt-1 text-[8px] leading-3 text-slate-500">{locale === 'ar' ? 'هذه أنماط أداء أصلية وليست نسخاً لأصوات شخصيات أو ممثلين معروفين. تُنشأ العينة عند الطلب.' : 'Original performance styles, not imitations of known characters or actors. Samples are generated on demand.'}</p>
       </div>
 
-      <div className="min-h-0 flex-1">
+      <div className="min-h-[135px] flex-[0.8] md:min-h-0">
         <div className="mb-1 flex items-center gap-1"><WandSparkles size={13} className="text-indigo-600"/><h3 className="text-xs font-bold text-slate-700">{t.stylePresetLabel}</h3></div>
         <div className="grid grid-cols-3 gap-1.5">
           {STYLE_PRESETS.slice(0,6).map(preset => <button key={preset.id} type="button" aria-pressed={story.stylePresetId === preset.id} onClick={() => handleStylePreset(preset.id)} className={'min-h-7 rounded-full border px-2 text-[10px] font-semibold ' + (story.stylePresetId === preset.id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300')}>{locale === 'ar' ? preset.labelAr : preset.labelEn}</button>)}

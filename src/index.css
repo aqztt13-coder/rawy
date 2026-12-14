@@ -62,7 +62,8 @@
  html,body,#root { height:auto;min-height:100%; } body { overflow:auto; }
  .studio-shell { height:auto;min-height:100vh;max-height:none;overflow:visible; }
  .studio-workspace { display:flex;flex-direction:column;min-height:auto; }
- .studio-workspace>section,.studio-workspace>aside { min-height:440px; }
+ .studio-workspace>section { min-height:440px; }
+ .studio-workspace>aside { min-height:640px; }
  .studio-shell footer { position:sticky;bottom:0;z-index:20; }
 }
 
