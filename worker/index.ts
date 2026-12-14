@@ -236,7 +236,8 @@ async function synthesizeStory(body: JsonObject, ttsAi: GoogleGenAI): Promise<Re
     : 'Puck';
   const customStyle = String(body.stylePrompt ?? '').trim();
   const cartoonStyle = cartoonProfile ? buildCartoonVoiceDirection(cartoonProfile, body.cartoonEnergy) : '';
-  const stylePrompt = [cartoonStyle, customStyle].filter(Boolean).join(' ');
+  const extraStyle = cartoonProfile && customStyle === buildCartoonVoiceDirection(cartoonProfile, body.cartoonEnergy) ? '' : customStyle;
+  const stylePrompt = [cartoonStyle, extraStyle].filter(Boolean).join(' ');
   const speaker1Name = String(body.speaker1Name ?? 'الراوي').trim() || 'الراوي';
   const speaker2Name = String(body.speaker2Name ?? 'الشخصية').trim() || 'الشخصية';
 
