@@ -139,12 +139,22 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
 
       {story.mode === 'dialogue' && <label className="shrink-0 text-[10px] font-semibold text-slate-500">{t.speaker2VoiceLabel}<select value={story.secondaryVoiceName} onChange={e => onChangeStory({secondaryVoiceName:e.target.value as VoiceId})} className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-700">{VOICE_PROFILES.map(v => <option key={v.id} value={v.id}>{locale === 'ar' ? v.labelAr : v.labelEn}</option>)}</select></label>}
 
-      <div className="flex min-h-[210px] flex-[1.2] flex-col overflow-hidden rounded-xl border border-violet-100 bg-violet-50/50 p-2 md:min-h-[185px]">
-        <div className="mb-1.5 flex items-center justify-between gap-2">
+      <div className="shrink-0 rounded-xl border border-indigo-100 bg-indigo-50/40 p-2">
+        <div className="mb-1 flex items-center gap-1"><WandSparkles size={13} className="text-indigo-600"/><h3 className="text-xs font-bold text-slate-700">{t.stylePresetLabel}</h3></div>
+        <div className="grid grid-cols-3 gap-1.5">
+          {STYLE_PRESETS.slice(0,6).map(preset => <button key={preset.id} type="button" aria-pressed={story.stylePresetId === preset.id} onClick={() => handleStylePreset(preset.id)} className={'min-h-8 rounded-full border px-2 text-[10px] font-semibold ' + (story.stylePresetId === preset.id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300')}>{locale === 'ar' ? preset.labelAr : preset.labelEn}</button>)}
+        </div>
+        <label htmlFor="custom-style-input" className="mt-2 block text-[10px] font-semibold text-slate-500">{t.customStyleLabel}</label>
+        <input id="custom-style-input" dir="auto" value={story.customStyle} onChange={e => onChangeStory({customStyle:e.target.value})} placeholder={t.customStylePlaceholder} className="mt-1 h-8 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 outline-none focus:border-indigo-400"/>
+        <div className="mt-1 flex flex-wrap gap-1">{(locale === 'ar' ? ['حزين ومؤثر','فرح وبهجة','حكواتي تراثي','همس وتشويق','ملحمي'] : ['Emotional','Joyful','Traditional storyteller','Whisper','Epic']).map(tag => <button key={tag} type="button" onClick={() => onChangeStory({customStyle:tag})} className="rounded-full bg-white px-2 py-1 text-[9px] text-slate-600 ring-1 ring-slate-200 hover:bg-indigo-50 hover:text-indigo-700">{tag}</button>)}</div>
+      </div>
+
+      <div className="flex min-h-0 shrink-0 flex-col overflow-hidden rounded-xl border border-violet-100 bg-violet-50/50 p-2">
+        <div className="mb-1.5 flex shrink-0 items-center justify-between gap-2">
           <div className="flex items-center gap-1.5"><Sparkles size={13} className="text-violet-600"/><h3 className="text-xs font-bold text-slate-800">{locale === 'ar' ? 'الأصوات الكرتونية' : 'Cartoon voices'}</h3><span className="rounded-full bg-violet-100 px-1.5 py-0.5 text-[9px] font-bold text-violet-700">20</span></div>
           <span className="text-[9px] text-slate-500">{locale === 'ar' ? 'شخصيات أصلية' : 'Original styles'}</span>
         </div>
-        <div className="grid h-[155px] shrink-0 grid-cols-2 content-start gap-1.5 overflow-y-auto overscroll-contain pe-1 md:h-[145px]">
+        <div className="grid h-[92px] shrink-0 grid-cols-2 content-start gap-1.5 overflow-y-auto overscroll-contain pe-1">
           {CARTOON_VOICES.map(profile => <div key={profile.id} className={'flex min-w-0 items-center gap-1 rounded-lg border p-1.5 ' + (story.cartoonVoiceId === profile.id ? 'border-violet-500 bg-white ring-1 ring-violet-200' : 'border-violet-100 bg-white/80')}>
             <button type="button" onClick={() => handleSelectCartoonVoice(profile)} aria-pressed={story.cartoonVoiceId === profile.id} className="flex min-w-0 flex-1 items-center gap-1.5 text-start">
               <span className="text-lg leading-none">{profile.emoji}</span><span className="min-w-0"><span className="block truncate text-[10px] font-bold text-slate-800">{locale === 'ar' ? profile.nameAr : profile.nameEn}</span><span className="block truncate text-[9px] text-slate-500">{locale === 'ar' ? profile.descriptionAr : profile.descriptionEn}</span></span>
@@ -153,23 +163,12 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
             <button type="button" disabled={Boolean(loadingPreviewId)} onClick={() => handlePreviewCartoonVoice(profile)} aria-label={(locale === 'ar' ? 'استمع إلى عينة ' : 'Preview ') + (locale === 'ar' ? profile.nameAr : profile.nameEn)} title={locale === 'ar' ? 'استمع إلى عينة' : 'Play sample'} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-700 hover:bg-violet-200 disabled:opacity-50">{loadingPreviewId === profile.id ? <Loader2 size={12} className="animate-spin"/> : <Play size={11} fill="currentColor"/>}</button>
           </div>)}
         </div>
-        {selectedCartoonVoice && <div className="mt-1.5 flex items-center gap-2 rounded-lg bg-white px-2 py-1.5">
+        {selectedCartoonVoice && <div className="mt-1.5 flex shrink-0 items-center gap-2 rounded-lg bg-white px-2 py-1.5">
           <label htmlFor="cartoon-energy" className="shrink-0 text-[9px] font-semibold text-slate-600">{locale === 'ar' ? 'درجة المرح' : 'Cartoon energy'}</label>
           <input id="cartoon-energy" type="range" min="0" max="100" step="5" value={cartoonEnergy} onChange={e => handleCartoonEnergyChange(Number(e.target.value))} className="min-w-0 flex-1 accent-violet-600"/>
           <span className="w-7 text-end text-[9px] tabular-nums text-violet-700">{cartoonEnergy}%</span>
         </div>}
-        {previewError && <p role="alert" className="mt-1 text-[9px] text-red-600">{previewError}</p>}
-        <p className="mt-1 text-[8px] leading-3 text-slate-500">{locale === 'ar' ? 'هذه أنماط أداء أصلية وليست نسخاً لأصوات شخصيات أو ممثلين معروفين. تُنشأ العينة عند الطلب.' : 'Original performance styles, not imitations of known characters or actors. Samples are generated on demand.'}</p>
-      </div>
-
-      <div className="min-h-[135px] flex-[0.8] md:min-h-0">
-        <div className="mb-1 flex items-center gap-1"><WandSparkles size={13} className="text-indigo-600"/><h3 className="text-xs font-bold text-slate-700">{t.stylePresetLabel}</h3></div>
-        <div className="grid grid-cols-3 gap-1.5">
-          {STYLE_PRESETS.slice(0,6).map(preset => <button key={preset.id} type="button" aria-pressed={story.stylePresetId === preset.id} onClick={() => handleStylePreset(preset.id)} className={'min-h-7 rounded-full border px-2 text-[10px] font-semibold ' + (story.stylePresetId === preset.id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300')}>{locale === 'ar' ? preset.labelAr : preset.labelEn}</button>)}
-        </div>
-        <label htmlFor="custom-style-input" className="mt-2 block text-[10px] font-semibold text-slate-500">{t.customStyleLabel}</label>
-        <input id="custom-style-input" dir="auto" value={story.customStyle} onChange={e => onChangeStory({customStyle:e.target.value})} placeholder={t.customStylePlaceholder} className="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 outline-none focus:border-indigo-400"/>
-        <div className="mt-1 flex flex-wrap gap-1">{(locale === 'ar' ? ['حزين ومؤثر','كرتوني مرح','همس وتشويق','ملحمي'] : ['Emotional','Cartoon','Whisper','Epic']).map(tag => <button key={tag} type="button" onClick={() => onChangeStory({customStyle:tag})} className="rounded-full bg-slate-100 px-2 py-1 text-[9px] text-slate-600 hover:bg-indigo-50 hover:text-indigo-700">{tag}</button>)}</div>
+        {previewError && <p role="alert" className="mt-1 shrink-0 text-[9px] text-red-600">{previewError}</p>}
       </div>
 
       {apiError && <div role="alert" className="max-h-14 shrink-0 overflow-auto rounded-lg border border-red-200 bg-red-50 p-2 text-[10px] text-red-700">{apiError}</div>}
