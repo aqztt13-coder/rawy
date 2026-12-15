@@ -101,7 +101,7 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
   const quickVoices = QUICK_VOICES.map(id => VOICE_PROFILES.find(v => v.id === id)).filter(Boolean);
 
   return (
-    <section aria-labelledby="voice-heading" className="studio-card flex h-auto min-h-[640px] flex-col gap-2 overflow-visible rounded-2xl border p-3 shadow-sm md:h-full md:min-h-0 md:overflow-hidden">
+    <section aria-labelledby="voice-heading" className="studio-card flex h-auto min-h-0 flex-col gap-3 overflow-visible rounded-2xl border p-3 shadow-sm">
       <div className="flex shrink-0 items-center justify-between gap-2">
         <div><h2 id="voice-heading" className="text-sm font-bold text-slate-800">{t.voicePanelTitle}</h2><p className="text-[10px] text-slate-500">{locale === 'ar' ? 'تحكم بهوية الراوي وطريقة الأداء' : 'Narrator identity and delivery direction'}</p></div>
         <span className="rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700">{locale === 'ar' ? '30 صوتاً + 20 كرتونياً' : '30 voices + 20 cartoon styles'}</span>
@@ -149,12 +149,12 @@ export function VoiceStudioPanel({ story, locale, isGeneratingAudio, apiError, o
         <div className="mt-1 flex flex-wrap gap-1">{(locale === 'ar' ? ['حزين ومؤثر','فرح وبهجة','حكواتي تراثي','همس وتشويق','ملحمي'] : ['Emotional','Joyful','Traditional storyteller','Whisper','Epic']).map(tag => <button key={tag} type="button" onClick={() => onChangeStory({customStyle:tag})} className="rounded-full bg-white px-2 py-1 text-[9px] text-slate-600 ring-1 ring-slate-200 hover:bg-indigo-50 hover:text-indigo-700">{tag}</button>)}</div>
       </div>
 
-      <div className="flex min-h-0 shrink-0 flex-col overflow-hidden rounded-xl border border-violet-100 bg-violet-50/50 p-2">
+      <div className="flex shrink-0 flex-col overflow-visible rounded-xl border border-violet-100 bg-violet-50/50 p-2">
         <div className="mb-1.5 flex shrink-0 items-center justify-between gap-2">
           <div className="flex items-center gap-1.5"><Sparkles size={13} className="text-violet-600"/><h3 className="text-xs font-bold text-slate-800">{locale === 'ar' ? 'الأصوات الكرتونية' : 'Cartoon voices'}</h3><span className="rounded-full bg-violet-100 px-1.5 py-0.5 text-[9px] font-bold text-violet-700">20</span></div>
           <span className="text-[9px] text-slate-500">{locale === 'ar' ? 'شخصيات أصلية' : 'Original styles'}</span>
         </div>
-        <div className="grid h-[92px] shrink-0 grid-cols-2 content-start gap-1.5 overflow-y-auto overscroll-contain pe-1">
+        <div className="grid shrink-0 grid-cols-2 content-start gap-1.5 pe-1">
           {CARTOON_VOICES.map(profile => <div key={profile.id} className={'flex min-w-0 items-center gap-1 rounded-lg border p-1.5 ' + (story.cartoonVoiceId === profile.id ? 'border-violet-500 bg-white ring-1 ring-violet-200' : 'border-violet-100 bg-white/80')}>
             <button type="button" onClick={() => handleSelectCartoonVoice(profile)} aria-pressed={story.cartoonVoiceId === profile.id} className="flex min-w-0 flex-1 items-center gap-1.5 text-start">
               <span className="text-lg leading-none">{profile.emoji}</span><span className="min-w-0"><span className="block truncate text-[10px] font-bold text-slate-800">{locale === 'ar' ? profile.nameAr : profile.nameEn}</span><span className="block truncate text-[9px] text-slate-500">{locale === 'ar' ? profile.descriptionAr : profile.descriptionEn}</span></span>
